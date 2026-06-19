@@ -37,10 +37,10 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Stack(
-              children: [
-                AspectRatio(
-                  aspectRatio: 0.78,
+            Expanded(
+              child: Stack(
+                children: [
+                Positioned.fill(
                   child: AppNetworkImage(url: product.image),
                 ),
                 if (product.hasDiscount)
@@ -87,9 +87,10 @@ class ProductCard extends StatelessWidget {
                   ),
                 ),
               ],
+              ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(10, 8, 10, 12),
+              padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -130,12 +131,16 @@ class ProductCard extends StatelessWidget {
                       ),
                       if (product.hasDiscount) ...[
                         const SizedBox(width: 6),
-                        Text(
-                          formatPrice(product.originalPrice!),
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: AppColors.textMuted,
-                            decoration: TextDecoration.lineThrough,
+                        Flexible(
+                          child: Text(
+                            formatPrice(product.originalPrice!),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.textMuted,
+                              decoration: TextDecoration.lineThrough,
+                            ),
                           ),
                         ),
                       ],
