@@ -28,12 +28,12 @@ Future<ProductSort?> showSortSheet(BuildContext context, ProductSort current) {
                       TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
             ),
             for (final entry in kSortLabels.entries)
-              RadioListTile<ProductSort>(
-                value: entry.key,
-                groupValue: current,
-                activeColor: AppColors.primary,
+              ListTile(
                 title: Text(entry.value),
-                onChanged: (v) => Navigator.of(context).pop(v),
+                trailing: entry.key == current
+                    ? const Icon(Icons.check, color: AppColors.primary)
+                    : null,
+                onTap: () => Navigator.of(context).pop(entry.key),
               ),
             const SizedBox(height: 8),
           ],
