@@ -45,6 +45,24 @@ class OrderLine {
         size: item.size,
         color: item.color,
       );
+
+  Map<String, dynamic> toJson() => {
+        'productName': productName,
+        'image': image,
+        'price': price,
+        'quantity': quantity,
+        'size': size,
+        'color': color,
+      };
+
+  factory OrderLine.fromJson(Map<String, dynamic> json) => OrderLine(
+        productName: json['productName'] as String,
+        image: json['image'] as String? ?? '',
+        price: (json['price'] as num).toDouble(),
+        quantity: json['quantity'] as int,
+        size: json['size'] as String? ?? '',
+        color: json['color'] as String? ?? '',
+      );
 }
 
 class Order {
@@ -71,4 +89,33 @@ class Order {
   });
 
   int get itemCount => items.fold(0, (sum, i) => sum + i.quantity);
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'items': items.map((i) => i.toJson()).toList(),
+        'subtotal': subtotal,
+        'shipping': shipping,
+        'total': total,
+        'status': status.name,
+        'date': date.toIso8601String(),
+        'address': address.toJson(),
+        'paymentMethod': paymentMethod,
+      };
+
+  factory Order.fromJson(Map<String, dynamic> json) => Order(
+        id: json['id'] as String,
+        items: (json['items'] as List<dynamic>)
+            .map((e) => OrderLine.fromJson(e as Map<String, dynamic>))
+            .toList(),
+        subtotal: (json['subtotal'] as num).toDouble(),
+        shipping: (json['shipping'] as num).toDouble(),
+        total: (json['total'] as num).toDouble(),
+        status: OrderStatus.values.firstWhere(
+          (s) => s.name == json['status'],
+          orElse: () => OrderStatus.placed,
+        ),
+        date: DateTime.parse(json['date'] as String),
+        address: Address.fromJson(json['address'] as Map<String, dynamic>),
+        paymentMethod: json['paymentMethod'] as String? ?? 'COD',
+      );
 }

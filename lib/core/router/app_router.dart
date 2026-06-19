@@ -7,6 +7,8 @@ import '../../features/auth/splash_screen.dart';
 import '../../features/cart/cart_screen.dart';
 import '../../features/catalog/category_screen.dart';
 import '../../features/catalog/shop_screen.dart';
+import '../../features/checkout/checkout_screen.dart';
+import '../../features/checkout/order_success_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/home/main_shell.dart';
 import '../../features/product/product_detail_screen.dart';
@@ -124,6 +126,17 @@ GoRouter buildRouter(AuthProvider auth) {
         parentNavigatorKey: _rootKey,
         builder: (context, state) =>
             ProductDetailScreen(productId: state.pathParameters['id']!),
+      ),
+      GoRoute(
+        path: '/checkout',
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) => const CheckoutScreen(),
+      ),
+      GoRoute(
+        path: '/order-success/:id',
+        parentNavigatorKey: _rootKey,
+        builder: (context, state) =>
+            OrderSuccessScreen(orderId: state.pathParameters['id']!),
       ),
     ],
   );
